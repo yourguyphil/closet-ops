@@ -17,13 +17,21 @@ export const phases = [
     "tasks": [
       "Clean laptop",
       "Inspect vents",
-      "Generate battery health report",
-      "Update BIOS if appropriate",
-      "Install supported operating system",
+      "Generate and save battery health report",
+      "Record verified hardware specifications before wiping",
+      "Update BIOS while Windows is still installed",
+      "Back up anything worth keeping from Windows",
+      "Create Windows or HP recovery media (optional)",
       "Verify RAM compatibility",
       "Upgrade RAM if needed",
       "Upgrade SSD if needed",
-      "Configure power settings"
+      "Download Ubuntu Desktop LTS and verify its checksum",
+      "Create the bootable Ubuntu USB installer",
+      "Test hardware from the Ubuntu live session",
+      "Wipe the internal SSD and install Ubuntu Desktop LTS",
+      "Run full system updates and reboot",
+      "Reserve a fixed LAN address in the router",
+      "Configure Ubuntu power, suspend and lid settings"
     ]
   },
   {
@@ -51,8 +59,13 @@ export const phases = [
       "Configure MFA",
       "Configure trusted devices",
       "Install Tailscale on phone",
-      "Configure SSH",
-      "Configure fallback remote desktop",
+      "Configure SSH with key-only login",
+      "Enable UFW with access limited to the Tailscale interface",
+      "Enable automatic login for the desktop session",
+      "Install Sunshine and enable its user service",
+      "Secure the Sunshine web UI with a strong admin password",
+      "Install Moonlight on phone and pair it",
+      "Test Moonlight with the lid closed (monitor or dummy plug)",
       "Test access from cellular data",
       "Test access after reboot"
     ]
@@ -78,7 +91,7 @@ export const phases = [
     "id": 5,
     "title": "Backend Infrastructure",
     "tasks": [
-      "Install Docker",
+      "Install Docker Engine",
       "Configure Docker Compose",
       "Configure networks",
       "Deploy PostgreSQL",
@@ -126,8 +139,8 @@ export const phases = [
     "id": 8,
     "title": "Monitoring",
     "tasks": [
-      "Install hardware monitoring",
-      "Configure drive health monitoring",
+      "Install lm-sensors for hardware monitoring",
+      "Configure smartmontools drive health monitoring",
       "Install Uptime Kuma",
       "Configure notification service",
       "Configure external heartbeat monitor",
@@ -207,6 +220,11 @@ export const inventory = [
     "Essential"
   ],
   [
+    "USB flash drive (16 GB+) for Ubuntu installer",
+    10,
+    "Essential"
+  ],
+  [
     "Wi-Fi temperature sensor",
     25,
     "Essential"
@@ -229,6 +247,11 @@ export const inventory = [
   [
     "Closet ventilation fans",
     25,
+    "Conditional"
+  ],
+  [
+    "HDMI dummy plug (headless Moonlight)",
+    8,
     "Conditional"
   ],
   [

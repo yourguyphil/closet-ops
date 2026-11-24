@@ -2,12 +2,12 @@ import { Activity, ArrowUpRight, Boxes, Cloud, Database, Globe2, HardDrive, Lapt
 import { route } from './navigation';
 
 export function Topology() {
-  return <div className="topology" role="img" aria-label="Private devices connect through Tailscale into the Windows host. Optional public apps have their own tunnel. Services use separate storage and backups.">
+  return <div className="topology" role="img" aria-label="Private devices connect through Tailscale into the Ubuntu host. Optional public apps have their own tunnel. Services use separate storage and backups.">
     <div className="topo-label"><span>INGRESS</span><span>PRIMARY HOST</span><span>SERVICE LAYER</span></div>
     <div className="topo-body">
       <div className="topo-stack"><div className="topo-node"><Smartphone/><div><strong>Remote devices</strong><small>Tailscale · private</small></div></div><div className="topo-node alt"><Globe2/><div><strong>Public clients</strong><small>Tunnel · optional</small></div></div></div>
       <div className="topo-wire" aria-hidden="true"><svg viewBox="0 0 50 144" preserveAspectRatio="none"><path d="M0 34H20Q26 34 26 40V66Q26 72 32 72H50"/><path className="alt-wire" d="M0 110H18Q24 110 24 104V78Q24 72 30 72H50"/></svg></div>
-      <div className="topo-host"><Laptop/><strong>Home server</strong><small>Windows 11 / WSL 2</small><span>DOCKER HOST</span></div>
+      <div className="topo-host"><Laptop/><strong>Home server</strong><small>Ubuntu Desktop LTS</small><span>DOCKER HOST</span></div>
       <div className="topo-wire" aria-hidden="true"><svg viewBox="0 0 50 144" preserveAspectRatio="none"><path d="M0 72H22Q28 72 28 66V38Q28 32 34 32H50M0 72H50M0 72H22Q28 72 28 78V106Q28 112 34 112H50"/></svg></div>
       <div className="topo-stack"><div className="topo-node compact"><Boxes/><strong>Apps & APIs</strong></div><div className="topo-node compact"><Database/><strong>Databases</strong></div><div className="topo-node compact"><HardDrive/><strong>Storage & backups</strong></div></div>
     </div>
@@ -23,10 +23,11 @@ export const flows: Record<string, Flow[]> = {
   cooling: [{ title: 'Airflow and ventilation', description: 'Start with passive clearance. Add forced ventilation only if measured heat warrants it.', steps: [['Cool air intake', 'Lower opening'], ['Around laptop', 'Raised stand · clear vents'], ['Warm air exits', 'Upper gap or approved fan']] }],
   power: [{ title: 'Power distribution', description: 'Size battery-backed loads against the UPS watt rating and vendor runtime curve.', steps: [['Wall outlet', 'Grounded circuit'], ['UPS', 'USB shutdown signal'], ['Critical loads', 'Host · router · data drive']] }],
   networking: [
-    { title: 'Private network topology', description: 'The management plane is accessible from approved devices, not the public Internet.', steps: [['Phone / laptop', 'Approved tailnet device'], ['Private overlay', 'Identity + policies'], ['Windows host', 'Ethernet to LAN router']] },
+    { title: 'Private network topology', description: 'The management plane is accessible from approved devices, not the public Internet.', steps: [['Phone / laptop', 'Approved tailnet device'], ['Private overlay', 'Identity + policies'], ['Ubuntu host', 'Ethernet to LAN router']] },
     { title: 'Public vs. private paths', description: 'Only explicitly selected HTTP apps go through public ingress. Databases and admin tools stay private.', steps: [['Public client', 'Public app hostname'], ['Named tunnel', 'Selected HTTP route'], ['App only', 'No management access']] },
   ],
-  remote: [{ title: 'Phone-to-worktree workflow', description: 'Review edits and diffs on the phone; builds and test processes execute on the host.', steps: [['Phone', 'Connect to tailnet'], ['T3 Code session', 'Select a repository'], ['Git worktree', 'Run tests · review diff'], ['Pull request', 'Push reviewed changes']] }],
+  remote: [{ title: 'Phone-to-worktree workflow', description: 'Review edits and diffs on the phone; builds and test processes execute on the host.', steps: [['Phone', 'Connect to tailnet'], ['T3 Code session', 'Select a repository'], ['Git worktree', 'Run tests · review diff'], ['Pull request', 'Push reviewed changes']] },
+    { title: 'Moonlight remote desktop', description: 'Use the full desktop when a task needs a GUI. Streaming stays inside the private tailnet and is never port-forwarded.', steps: [['Moonlight client', 'Phone or laptop'], ['Tailscale', 'Encrypted tailnet path'], ['Sunshine host', 'Ubuntu desktop session'], ['Display + encoder', 'Monitor or dummy plug']] }],
   backend: [
     { title: 'Docker network boundaries', description: 'The API is the only bridge between proxy and data networks.', steps: [['Reverse proxy', 'Ingress network'], ['API', 'Ingress + internal'], ['Postgres / Redis', 'Internal only']] },
     { title: 'Deployment pipeline', description: 'Keep deploy credentials scoped and retain a known-good image digest for rollback.', steps: [['Pull request', 'Tests and checks'], ['Main branch', 'Build immutable image'], ['Registry', 'Versioned artifact'], ['Deploy', 'Smoke test · rollback']] },

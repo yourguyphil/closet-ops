@@ -1,6 +1,6 @@
 ## Verify the laptop first
 
-Starting specifications are assumptions, not detected hardware. Confirm the precise variant and service manual before ordering upgrades. Run the following in Windows PowerShell and update the inventory below. Do not share serial numbers or battery reports publicly.
+Starting specifications are assumptions, not detected hardware. Confirm the precise variant and service manual before ordering upgrades. Run the following in Windows PowerShell before wiping the laptop for Ubuntu, and update the inventory below. Do not share serial numbers or battery reports publicly.
 
 ```powershell
 Get-CimInstance Win32_Processor | Select-Object Name
@@ -8,6 +8,16 @@ Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
 Get-PhysicalDisk
 Get-CimInstance Win32_PhysicalMemory
 powercfg /batteryreport
+```
+
+The battery report is Windows-only, so generate and save it (somewhere other than this laptop) before the wipe. After installing Ubuntu, the same checks are available from a terminal:
+
+```bash
+lscpu | grep 'Model name'
+free -h
+lsblk -d -o NAME,SIZE,MODEL,ROTA
+sudo dmidecode -t memory
+upower -i $(upower -e | grep -i BAT)
 ```
 
 ## Recommended Hardware Targets

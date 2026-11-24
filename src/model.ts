@@ -41,7 +41,7 @@ export const plainService = (): Service => ({ id: uid(), name: 'New service', de
 export const plainThermal = (): Thermal => ({ id: uid(), date: localDate(), workload: 'Idle baseline', cpu: 0, ambient: 0, disk: null, watts: 0, notes: '' });
 const serviceSeeds = [
   ['T3 Code', 'Developer tools', 'T3 Code', 'Private', 0], ['Personal cloud', 'Storage', 'Existing deployment', 'Private', 0],
-  ['PostgreSQL', 'Data', 'PostgreSQL', 'Internal', 5432], ['Redis', 'Data', 'Redis', 'Internal', 6379],
+  ['PostgreSQL', 'Data', 'PostgreSQL', 'Internal', 5432], ['Redis', 'Data', 'Redis', 'Internal', 6379], ['Sunshine (Moonlight host)', 'Developer tools', 'Sunshine', 'Private', 47990],
   ['Homepage', 'Operations', 'Homepage', 'Private', 3000], ['Uptime Kuma', 'Operations', 'Uptime Kuma', 'Private', 3001],
   ['Spring Boot API', 'Applications', 'Java', 'Configurable', 8080], ['.NET API', 'Applications', 'ASP.NET Core', 'Configurable', 8080],
   ['Personal portfolio', 'Websites', 'Static', 'Public', 0], ['Game website', 'Websites', 'Static', 'Public', 0],
@@ -51,7 +51,7 @@ const serviceSeeds = [
 export function defaults(): Plan {
   return {
     version: 1,
-    hardware: { title: 'Apartment Home Lab', laptop: 'HP ENVY x360 (unverified)', cpu: 'Intel Core i5 (unverified)', ram: 8, ssd: 256, targetRam: 16, targetSsd: 1000, external: 4, verified: false, os: 'Windows 11 + WSL 2' },
+    hardware: { title: 'Apartment Home Lab', laptop: 'HP ENVY x360 (unverified)', cpu: 'Intel Core i5 (unverified)', ram: 8, ssd: 256, targetRam: 16, targetSsd: 1000, external: 4, verified: false, os: 'Ubuntu Desktop LTS' },
     power: { idle: 23, load: 51, loadShare: 25, disk: 0, network: 0, fans: 0, ups: 0, other: 0, hours: 24, rate: 0.16, mini: 18, desktop: 85 },
     ram: { host: 3, database: 1.25, services: 2, builds: 3, reserve: 1.5 },
     storage: { media: 1.2, projects: 0.25, databases: 0.1, other: 0.15, annualGrowth: 0.35, years: 3, headroom: 20, copies: 1 },

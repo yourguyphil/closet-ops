@@ -24,8 +24,10 @@ Allow manually entering real measurements for planning and comparison.
 
 | Software               | Purpose                                 |
 | ---------------------- | --------------------------------------- |
-| Libre Hardware Monitor | Windows hardware sensors                |
-| CrystalDiskInfo        | Drive SMART health                      |
+| lm-sensors             | CPU and board temperatures on Ubuntu    |
+| smartmontools          | Drive SMART health (`smartctl`)         |
+| Libre Hardware Monitor | Windows-only, not used on Ubuntu        |
+| CrystalDiskInfo        | Windows-only, not used on Ubuntu        |
 | Uptime Kuma            | HTTP and service availability           |
 | Beszel                 | Resource monitoring where supported     |
 | Homepage               | Application directory                   |

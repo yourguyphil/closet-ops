@@ -73,7 +73,7 @@ ExternalBackup/
 └── ServerConfig/
 ```
 
-Use persistent drive letters on Windows or stable mount paths on Linux.
+Mount each disk by UUID at a stable path (an `/etc/fstab` entry, with `nofail` on external drives so a missing disk does not block boot). Find UUIDs with `lsblk -f`.
 
 ## Backup Strategy
 

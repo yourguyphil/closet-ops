@@ -1,14 +1,25 @@
-## Windows Settings
+## Ubuntu Settings
 
-| Setting            | Recommendation                           |
-| ------------------ | ---------------------------------------- |
-| Sleep on AC        | Never                                    |
-| Hibernate on AC    | Never                                    |
-| Screen timeout     | 5 minutes                                |
-| Lid close behavior | Do nothing if supported by safe cooling  |
-| Power mode         | Balanced                                 |
-| USB power saving   | Adjust for critical storage if necessary |
-| Windows updates    | Planned maintenance window               |
+| Setting              | Recommendation                                            |
+| -------------------- | --------------------------------------------------------- |
+| Automatic suspend    | Off, both on AC and on battery                            |
+| Lid close behavior   | Do nothing, only after safe closed-lid cooling is proven  |
+| Screen blank         | 5 minutes (the session keeps running)                     |
+| Power mode           | Balanced                                                  |
+| Automatic login      | On, required for unattended Moonlight access              |
+| Security updates     | Automatic, with a planned reboot window                   |
+
+GNOME's Settings app covers suspend and power mode. Lid handling is a systemd-logind setting, so set it explicitly in a drop-in file and reboot to apply it:
+
+```ini
+# /etc/systemd/logind.conf.d/lid.conf
+[Login]
+HandleLidSwitch=ignore
+HandleLidSwitchExternalPower=ignore
+HandleLidSwitchDocked=ignore
+```
+
+A closed laptop traps heat. Follow Cooling & Safety, test a sustained load with the lid closed, and watch the temperatures before leaving it unattended. Check the BIOS (F10 on HP) for any AC-power-loss or battery-charge-limit option; many laptops lack the first, which is a reason to put the laptop on a UPS.
 
 ## Automatic Startup
 
@@ -22,7 +33,7 @@ Configure and test automatic startup of:
 - Remote access.
 - Backup scheduler.
 
-Do not assume Docker Desktop and WSL2 automatically recover without an interactive session. Document and test the chosen startup configuration.
+Docker Engine and Tailscale are systemd services and start at boot; confirm with `systemctl is-enabled docker tailscaled`. Sunshine is a user service and only starts once the user session is logged in, which is why automatic login matters. Test a full power cycle and document the result.
 
 ## UPS
 
