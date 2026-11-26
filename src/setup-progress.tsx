@@ -6,11 +6,14 @@ const checkedOn = '2026-11-26';
 
 const verifiedTasks = new Map([
   ['phase-0-3', 'Verify laptop specifications'],
+  ['phase-3-0', 'Install Tailscale'],
   ['phase-3-7', 'Install Sunshine and enable its user service'],
   ['phase-4-0', 'Install Git'],
   ['phase-4-1', 'Install GitHub CLI'],
   ['phase-4-2', 'Install Claude Code'],
   ['phase-4-4', 'Install T3 Code'],
+  ['phase-5-0', 'Install Docker Engine'],
+  ['phase-5-1', 'Configure Docker Compose'],
 ]);
 
 function canRecord(task: Task) {
@@ -41,17 +44,17 @@ export function SetupProgress({ plan, edit }: { plan: Plan; edit: EditPlan }) {
       <div>
         <h3><CheckCircle2 aria-hidden="true"/> Verified on the host</h3>
         <ul>
-          <li>Debian 13 boots to an X11 desktop on the internal SSD. The host has a Core i5-1035G1 and 8 GB RAM.</li>
-          <li>SSH and Sunshine are running. Sunshine has two saved client pairings.</li>
-          <li>T3 Code responds locally. Git, GitHub CLI, Claude Code, Node.js, and Python are installed.</li>
+          <li>Desktop installation and hardware inventory verified.</li>
+          <li>Development tools and remote access software installed.</li>
+          <li>Container engine and Compose available.</li>
         </ul>
       </div>
       <div>
         <h3><Circle aria-hidden="true"/> Next checks and setup</h3>
         <ul>
-          <li><a href={route('roadmap', 'phase-3')}>Remote access</a> · Set up Tailscale, verify key-only SSH, and restrict access to the tailnet. Test SSH and Moonlight from cellular, after a reboot, and with the lid closed.</li>
+          <li><a href={route('roadmap', 'phase-3')}>Remote access</a> · Run the private access and desktop recovery checklist.</li>
           <li><a href={route('roadmap', 'phase-4')}>AI development</a> · Test a coding session and a private preview from the phone.</li>
-          <li><a href={route('roadmap', 'phase-5')}>Backend infrastructure</a> · Install Docker and Compose before bringing up PostgreSQL and Redis.</li>
+          <li><a href={route('roadmap', 'phase-5')}>Backend infrastructure</a> · Prepare the database and cache stack.</li>
         </ul>
       </div>
     </div>

@@ -33,8 +33,8 @@ test('recording verified setup tasks preserves existing roadmap edits', async ({
 
   await page.goto('/closet-ops/');
   const snapshot = page.getByRole('region', { name: 'Home lab setup progress' });
-  await snapshot.getByRole('button', { name: 'Record 5 verified tasks' }).click();
-  await expect(page.getByText(/5 of \d+ tasks complete/)).toBeVisible();
+  await snapshot.getByRole('button', { name: 'Record 8 verified tasks' }).click();
+  await expect(page.getByText(/8 of \d+ tasks complete/)).toBeVisible();
   await page.reload();
   await expect(snapshot.getByRole('button', { name: /Record .* verified/ })).toHaveCount(0);
   await snapshot.getByRole('link', { name: 'Open roadmap' }).click();
