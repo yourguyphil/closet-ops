@@ -86,7 +86,7 @@ function App() {
   const close = () => { setDialog(null); setMessage(''); setCandidate(null); setSearchFocus(false); };
   const openSearch = () => { setDialog('search'); setSearchFocus(true); };
   const tool = (() => { switch (page.id) {
-    case 'overview': return <Dashboard plan={plan}/>;
+    case 'overview': return <Dashboard plan={plan} edit={edit}/>;
     case 'hardware': return <><Hardware plan={plan} edit={edit}/><Handbook id={page.id}/></>;
     case 'storage': return <><StoragePlanner plan={plan} edit={edit}/><Handbook id={page.id}/></>;
     case 'roadmap': return <Roadmap plan={plan} edit={edit}/>;

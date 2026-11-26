@@ -2,11 +2,12 @@ import { ArrowDownRight, ArrowRight, ArrowUpRight, Box, CheckCircle2, ChevronRig
 import { ArchitectureCard } from './diagrams';
 import { Metric, Progress } from './components';
 import { electricity, money, num, progress, shoppingTotals, totalWatts } from './model';
-import type { Plan } from './model';
+import type { EditPlan, Plan } from './model';
 import { route } from './navigation';
 import { phases } from './seed';
+import { SetupProgress } from './setup-progress';
 
-export function Dashboard({ plan }: { plan: Plan }) {
+export function Dashboard({ plan, edit }: { plan: Plan; edit: EditPlan }) {
   const counts = progress(plan.tasks);
   const pending = plan.tasks.filter(task => task.status !== 'Done');
   const active = pending.find(task => task.status === 'In progress') ?? pending[0];
@@ -24,6 +25,7 @@ export function Dashboard({ plan }: { plan: Plan }) {
       <Metric label="MONTHLY POWER" value={money(bill.monthCost)} note={<a href={route('cost')}>{num(totalWatts(plan.power))} W estimated average <ArrowUpRight size={13}/></a>} icon={<Zap/>}/>
       <Metric label="SERVICE REGISTRY" value={plan.services.length} note={<a href={route('services')}>Planned inventory <ArrowUpRight size={13}/></a>} icon={<Box/>}/>
     </div>
+    <SetupProgress plan={plan} edit={edit}/>
     <div className="dashboard-grid"><ArchitectureCard/><section className="panel next-card"><div className="panel-heading"><div><div className="kicker"><ListChecks/> IMPLEMENTATION</div><h2>Next up</h2><p>{phase ? `Phase ${String(phase.id).padStart(2, '0')} · ${phase.title}` : 'All roadmap tasks complete'}</p></div><a className="icon-button" href={route('roadmap', phase ? `phase-${phase.id}` : undefined)} aria-label="Open roadmap"><ArrowUpRight/></a></div><div className="next-list">{next.length ? next.map((task, index) => <a key={task.id} href={route('roadmap', `phase-${task.phase}`)}><span className="step-number">0{index + 1}</span><span>{task.title}</span><ChevronRight size={15}/></a>) : <p className="empty">{active ? 'Review blocked tasks or their prerequisites.' : 'No open tasks.'}</p>}</div><a className="text-link" href={route('roadmap')}>Full implementation plan <ArrowRight size={15}/></a></section></div>
     <div className="dashboard-grid lower-grid"><section className="panel padded"><div className="split"><div><div className="kicker"><Laptop/> HARDWARE BASELINE</div><h2>{plan.hardware.laptop || 'Laptop inventory'}</h2></div><a className="button" href={route('hardware', 'inventory-editor')}><CircuitBoard/> Edit specs</a></div><div className="hardware-grid"><div><span>RAM</span><strong>{plan.hardware.ram} GB <ArrowRight size={14}/> {plan.hardware.targetRam} GB</strong></div><div><span>INTERNAL SSD</span><strong>{disk(plan.hardware.ssd)} <ArrowRight size={14}/> {disk(plan.hardware.targetSsd)}</strong></div><div><span>EXTERNAL TARGET</span><strong>{plan.hardware.external} TB</strong></div></div><p className="fine">{plan.hardware.verified ? 'Installed values marked verified.' : 'Installed values are unverified.'} Priority: inspect the battery, then confirm RAM and SSD compatibility before ordering.</p></section><section className="panel padded"><div className="kicker"><Server/> OPERATING PLAN</div><h2>Always-on is the goal</h2><div className="mini-list"><span><CheckCircle2/> 24/7 target · no live telemetry</span><span><HardDrive/> Independent backups + off-site copy</span><span><ArrowDownRight/> Restore drill before migration</span></div><a className="text-link" href={route('storage')}>View backup strategy <ArrowRight size={15}/></a></section></div>
     <section className="panel padded"><div className="kicker"><Terminal/> PROPOSED STACK</div><div className="stack-chips"><span><Laptop/> {plan.hardware.os || 'Host OS undecided'}</span><span><Terminal/> T3 Code</span><span><Layers3/> Docker Compose</span><span><Database/> PostgreSQL & Redis</span><span><Radio/> Tailscale</span><span><HardDrive/> Versioned backups</span></div></section>

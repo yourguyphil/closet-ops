@@ -23,6 +23,28 @@ test('roadmap progress and edits persist', async ({ page }) => {
   await expect(first).not.toBeChecked();
 });
 
+test('recording verified setup tasks preserves existing roadmap edits', async ({ page }) => {
+  await page.goto('/closet-ops/#/roadmap');
+  const githubSummary = page.locator('#phase-4 summary').filter({ hasText: 'Install GitHub CLI' });
+  await githubSummary.click();
+  const githubTask = page.locator('details[open]');
+  await githubTask.getByLabel('Status').selectOption('In progress');
+  await githubTask.getByLabel('Notes').fill('Check CLI access from the phone');
+
+  await page.goto('/closet-ops/');
+  const snapshot = page.getByRole('region', { name: 'Home lab setup progress' });
+  await snapshot.getByRole('button', { name: 'Record 5 verified tasks' }).click();
+  await expect(page.getByText(/5 of \d+ tasks complete/)).toBeVisible();
+  await page.reload();
+  await expect(snapshot.getByRole('button', { name: /Record .* verified/ })).toHaveCount(0);
+  await snapshot.getByRole('link', { name: 'Open roadmap' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Complete Install Git', exact: true })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Complete Install GitHub CLI' })).not.toBeChecked();
+  await githubSummary.click();
+  await expect(githubTask.getByLabel('Status')).toHaveValue('In progress');
+  await expect(githubTask.getByLabel('Notes')).toHaveValue('Check CLI access from the phone');
+});
+
 test('shopping calculations change when quantities are edited', async ({ page }) => {
   await page.goto('/closet-ops/#/shopping');
   const estimated = page.locator('.metric').filter({ hasText: 'Estimated total' }).locator('strong');
@@ -60,6 +82,8 @@ test('service edits, downloads and validated import round-trip', async ({ page }
 test('mobile navigation and command search work without overflow', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/closet-ops/');
+  await expect(page.getByRole('region', { name: 'Home lab setup progress' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await page.getByRole('link', { name: 'Hardware', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Hardware', exact: true })).toBeVisible();
