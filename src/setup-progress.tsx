@@ -2,33 +2,39 @@ import { ArrowRight, CheckCircle2, Circle, ClipboardCheck } from 'lucide-react';
 import type { EditPlan, Plan, Task } from './model';
 import { route } from './navigation';
 
-const checkedOn = '2026-11-26';
+const checkedOn = '2026-11-28';
+const firstCheck = '2026-11-26';
 
 const verifiedTasks = new Map([
-  ['phase-0-3', 'Verify laptop specifications'],
-  ['phase-3-0', 'Install Tailscale'],
-  ['phase-3-7', 'Install Sunshine and enable its user service'],
-  ['phase-4-0', 'Install Git'],
-  ['phase-4-1', 'Install GitHub CLI'],
-  ['phase-4-2', 'Install Claude Code'],
-  ['phase-4-4', 'Install T3 Code'],
-  ['phase-5-0', 'Install Docker Engine'],
-  ['phase-5-1', 'Configure Docker Compose'],
+  ['phase-0-3', { title: 'Verify laptop specifications', date: firstCheck }],
+  ['phase-3-0', { title: 'Install Tailscale', date: firstCheck }],
+  ['phase-3-7', { title: 'Install Sunshine and enable its user service', date: firstCheck }],
+  ['phase-4-0', { title: 'Install Git', date: firstCheck }],
+  ['phase-4-1', { title: 'Install GitHub CLI', date: firstCheck }],
+  ['phase-4-2', { title: 'Install Claude Code', date: firstCheck }],
+  ['phase-4-3', { title: 'Install Codex', date: checkedOn }],
+  ['phase-4-4', { title: 'Install T3 Code', date: firstCheck }],
+  ['phase-5-0', { title: 'Install Docker Engine', date: firstCheck }],
+  ['phase-5-1', { title: 'Configure Docker Compose', date: firstCheck }],
 ]);
 
-function canRecord(task: Task) {
-  return !task.custom && task.status === 'Not started' && verifiedTasks.get(task.id) === task.title;
+function verificationDate(task: Task) {
+  const verification = verifiedTasks.get(task.id);
+  if (!task.custom && task.status === 'Not started' && verification?.title === task.title) {
+    return verification.date;
+  }
 }
 
 export function SetupProgress({ plan, edit }: { plan: Plan; edit: EditPlan }) {
-  const remaining = plan.tasks.filter(canRecord).length;
+  const remaining = plan.tasks.filter(verificationDate).length;
 
   function recordVerifiedTasks() {
     edit(current => ({
       ...current,
-      tasks: current.tasks.map(task => canRecord(task)
-        ? { ...task, status: 'Done', completed: checkedOn }
-        : task),
+      tasks: current.tasks.map(task => {
+        const completed = verificationDate(task);
+        return completed ? { ...task, status: 'Done', completed } : task;
+      }),
     }));
   }
 
@@ -36,7 +42,10 @@ export function SetupProgress({ plan, edit }: { plan: Plan; edit: EditPlan }) {
     <div className="split">
       <div>
         <h2 id="setup-progress-title">Home lab setup progress</h2>
-        <p>Machine checked <time dateTime={checkedOn}>November 26, 2026</time></p>
+        <p>
+          Core tools are in place. Next up is testing the phone workflow.<br/>
+          <small>Setup reviewed <time dateTime={checkedOn}>November 28, 2026</time></small>
+        </p>
       </div>
       <a className="button" href={route('roadmap')}>Open roadmap <ArrowRight/></a>
     </div>
@@ -44,17 +53,17 @@ export function SetupProgress({ plan, edit }: { plan: Plan; edit: EditPlan }) {
       <div>
         <h3><CheckCircle2 aria-hidden="true"/> Verified on the host</h3>
         <ul>
-          <li>Desktop installation and hardware inventory verified.</li>
-          <li>Development tools and remote access software installed.</li>
-          <li>Container engine and Compose available.</li>
+          <li>The Linux desktop is running and the hardware inventory has been checked.</li>
+          <li>Git, GitHub CLI, Claude Code, Codex, and T3 Code are installed.</li>
+          <li>Private networking, desktop streaming, and container tooling are in place.</li>
         </ul>
       </div>
       <div>
         <h3><Circle aria-hidden="true"/> Next checks and setup</h3>
         <ul>
-          <li><a href={route('roadmap', 'phase-3')}>Remote access</a> · Run the private access and desktop recovery checklist.</li>
-          <li><a href={route('roadmap', 'phase-4')}>AI development</a> · Test a coding session and a private preview from the phone.</li>
-          <li><a href={route('roadmap', 'phase-5')}>Backend infrastructure</a> · Prepare the database and cache stack.</li>
+          <li><a href={route('roadmap', 'phase-3')}>Remote access</a> · Test the desktop connection from the phone over cellular and repeat after a reboot.</li>
+          <li><a href={route('roadmap', 'phase-4')}>AI development</a> · Run a coding session and open a private app preview from the phone.</li>
+          <li><a href={route('roadmap', 'phase-5')}>Backend infrastructure</a> · Prepare the first PostgreSQL and Redis stack.</li>
         </ul>
       </div>
     </div>

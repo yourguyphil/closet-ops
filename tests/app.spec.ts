@@ -33,12 +33,15 @@ test('recording verified setup tasks preserves existing roadmap edits', async ({
 
   await page.goto('/closet-ops/');
   const snapshot = page.getByRole('region', { name: 'Home lab setup progress' });
-  await snapshot.getByRole('button', { name: 'Record 8 verified tasks' }).click();
-  await expect(page.getByText(/8 of \d+ tasks complete/)).toBeVisible();
+  await snapshot.getByRole('button', { name: 'Record 9 verified tasks' }).click();
+  await expect(page.getByText(/9 of \d+ tasks complete/)).toBeVisible();
   await page.reload();
   await expect(snapshot.getByRole('button', { name: /Record .* verified/ })).toHaveCount(0);
   await snapshot.getByRole('link', { name: 'Open roadmap' }).click();
   await expect(page.getByRole('checkbox', { name: 'Complete Install Git', exact: true })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Complete Install Codex', exact: true })).toBeChecked();
+  await expect(page.locator('#phase-4 summary').filter({ has: page.getByText('Install Git', { exact: true }) })).toContainText('2026-11-26');
+  await expect(page.locator('#phase-4 summary').filter({ hasText: 'Install Codex' })).toContainText('2026-11-28');
   await expect(page.getByRole('checkbox', { name: 'Complete Install GitHub CLI' })).not.toBeChecked();
   await githubSummary.click();
   await expect(githubTask.getByLabel('Status')).toHaveValue('In progress');
